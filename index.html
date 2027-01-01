@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171424">
+  <meta name="description" content="یک انیمیشن کوتاه با سجاد و کیمیا، همراه با آهنگ شما.">
+  <title>قصه‌ی سجاد و کیمیا</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/characters/sajjad-walk.webp" as="image">
+  <link rel="preload" href="assets/characters/sajjad-idle.webp" as="image">
+  <link rel="preload" href="assets/characters/kimia-idle.webp" as="image">
+  <link rel="preload" href="assets/characters/kimia-walk.webp" as="image">
+  <link rel="preload" href="assets/backgrounds/event-entrance.jpg" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="story.css">
+  <script src="story-config.js" defer></script>
+  <script src="scene-controller.js" defer></script>
+  <script src="answer-store.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#prototype" aria-label="قصه‌ی سجاد و کیمیا"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-copy"><strong>قصه‌ی سجاد و کیمیا</strong><small>انیمیشن تعاملی با آهنگ شما</small></span></a>
+      <span class="stage-pill"><span aria-hidden="true"></span> یک ماجرای کوتاه</span>
+    </header>
+    <section class="prototype" id="prototype" aria-labelledby="prototype-title">
+      <div class="prototype-heading">
+        <div><span class="eyebrow">یک انیمیشن کوتاه با آهنگ شما</span><h1 id="prototype-title">قصه‌ی سجاد و کیمیا</h1><p>بعضی اتفاق‌ها از یک قدم ساده شروع می‌شن.</p></div>
+        <div class="review-tag" aria-hidden="true"><span>✦</span> آماده‌ای؟ <i>·</i> شروع</div>
+      </div>
+      <section class="screen" id="screen" aria-label="انیمیشن قصه‌ی سجاد و کیمیا">
+        <div class="scene-stamp" aria-hidden="true"><span class="live-dot"></span><span id="scene-stamp-label">قصه‌ی تازه</span></div>
+        <div class="world" id="world">
+          <div class="scene-backdrop scene-backdrop-a" aria-hidden="true"></div><div class="scene-backdrop scene-backdrop-b" aria-hidden="true"></div>
+          <div class="scene-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="rain-overlay" aria-hidden="true"></div>
+          <div class="sky-glow glow-a" aria-hidden="true"></div><div class="sky-glow glow-b" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div>
+          <div class="distant-city" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cloud cloud-a" aria-hidden="true"></div><div class="cloud cloud-b" aria-hidden="true"></div>
+          <div class="venue" aria-hidden="true"><div class="venue-roof"></div><div class="venue-facade"><div class="venue-window window-one"></div><div class="venue-door"><span></span></div><div class="venue-window window-two"></div><div class="venue-sign"><small>یک شبِ خوب</small><strong>ایونت</strong><span>ورودی اصلی</span></div></div><div class="venue-step"></div></div>
+          <div class="tree tree-one" aria-hidden="true"><i></i><b></b></div><div class="tree tree-two" aria-hidden="true"><i></i><b></b></div><div class="lamp-post" aria-hidden="true"><i></i><b></b></div>
+          <div class="parking-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="ground" aria-hidden="true"><div class="sidewalk"></div><div class="road"></div><div class="road-glow"></div><div class="lane-lines"></div></div>
+          <div class="car-scene" role="img" aria-label="ماشین کارتونی نقره‌ای ال ۹۰">
+            <svg viewBox="0 0 700 320" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="l90-body" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf7"/><stop offset=".35" stop-color="#dfe4e2"/><stop offset=".76" stop-color="#aeb8b7"/><stop offset="1" stop-color="#7c8889"/></linearGradient>
+                <linearGradient id="l90-glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8e6e9"/><stop offset=".54" stop-color="#78979e"/><stop offset="1" stop-color="#405965"/></linearGradient>
+                <linearGradient id="l90-wheel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#525c61"/><stop offset=".55" stop-color="#20282d"/><stop offset="1" stop-color="#10161a"/></linearGradient>
+              </defs>
+              <ellipse cx="355" cy="278" rx="286" ry="25" fill="#080912" opacity=".36"/>
+              <path d="M56 178 76 147q11-15 33-18l103-13 57-66q12-14 31-14h133q22 0 38 18l57 65 100 16q32 5 43 27l16 31q7 15-3 25-8 8-29 8h-33c-4-32-29-55-60-55s-56 23-60 55H244c-4-32-29-55-60-55s-56 23-60 55H82q-23-1-28-14l-7-28q-4-16 9-29z" fill="url(#l90-body)" stroke="#667477" stroke-width="5" stroke-linejoin="round"/>
+              <path d="m210 116 47-55q9-10 23-10h48v66zM341 51h87q15 0 26 12l47 53H341z" fill="url(#l90-glass)" stroke="#60767c" stroke-width="5" stroke-linejoin="round"/>
+              <path d="m227 111 42-49m70-11v66m12-66v66m101-52 45 52m-144-65v65m-126-2 252 1" fill="none" stroke="#edf4f1" stroke-width="4" opacity=".72"/>
+              <path d="M347 121v104m-119-103-8 100m250-100 10 99" fill="none" stroke="#788386" stroke-width="3" opacity=".85"/><path d="M281 144h28m87 0h28" stroke="#596669" stroke-width="4" stroke-linecap="round"/>
+              <path d="M70 157q19-16 38-15l-5 24-29 6z" fill="#ef8178" stroke="#9e5853" stroke-width="3"/><path d="M585 148q25 2 37 18l9 17-44-2q-10-4-11-14z" fill="#fff5d5" stroke="#8f8b81" stroke-width="3"/>
+              <path d="M626 192h20q9 0 10 8l-1 10h-28z" fill="#3c484b"/><path d="m620 216 29-1" stroke="#f8eee0" stroke-width="4" stroke-linecap="round"/>
+              <g><circle cx="184" cy="224" r="52" fill="url(#l90-wheel)"/><circle cx="184" cy="224" r="29" fill="#c6cecb" stroke="#687477" stroke-width="4"/><circle cx="184" cy="224" r="9" fill="#727e7f"/><path d="M184 199v50m-25-25h50m-43-18 36 36m0-36-36 36" stroke="#f0f3ef" stroke-width="5"/></g>
+              <g><circle cx="549" cy="224" r="52" fill="url(#l90-wheel)"/><circle cx="549" cy="224" r="29" fill="#c6cecb" stroke="#687477" stroke-width="4"/><circle cx="549" cy="224" r="9" fill="#727e7f"/><path d="M549 199v50m-25-25h50m-43-18 36 36m0-36-36 36" stroke="#f0f3ef" stroke-width="5"/></g>
+              <path d="M103 142h74m165 2h45" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="m611 172 10 5-10 5-10-5z" fill="#647276" stroke="#e9eeee" stroke-width="2"/>
+            </svg>
+            <span class="car-caption">ال ۹۰ <i>·</i> آماده‌ی حرکت</span>
+          </div>
+          <div class="character sajjad" id="sajjad" role="img" aria-label="سجاد، کاراکتر کارتونی"><span class="character-shadow" aria-hidden="true"></span><img class="sajjad-idle" src="assets/characters/sajjad-idle.webp" alt=""><img class="sajjad-blink" src="assets/characters/sajjad-blink.webp" alt=""><span class="sajjad-sprite" aria-hidden="true"></span></div>
+          <div class="character kimia" id="kimia" role="img" aria-label="کیمیا، کاراکتر کارتونی"><span class="character-shadow" aria-hidden="true"></span><img class="kimia-idle" src="assets/characters/kimia-idle.webp" alt=""><img class="kimia-blink" src="assets/characters/kimia-blink.webp" alt=""><img class="kimia-walk" src="assets/characters/kimia-walk.webp" alt=""></div>
+          <div class="place-label label-event" aria-hidden="true"><span>●</span> ایونت</div><div class="place-label label-car" aria-hidden="true"><span>✦</span> ال ۹۰</div>
+          <div class="home-set" id="home-set" aria-hidden="true"><div class="home-building"><div class="home-roof"></div><div class="home-window home-window-left"><i></i></div><div class="home-window home-window-right"><i></i></div><div class="home-entry"><div class="home-door"><span></span></div><div class="door-lamp"></div></div><div class="home-steps"></div></div><div class="home-path"></div><div class="home-plant plant-left"></div><div class="home-plant plant-right"></div></div>
+          <div class="home-room-set" id="home-room-set" aria-hidden="true"><div class="room-window"><i></i><i></i><i></i></div><div class="room-wall-picture"><span></span></div><div class="room-shelf"></div><div class="room-desk"><div class="desk-lamp"></div><div class="laptop"><div class="laptop-screen"><i></i><i></i><i></i><i></i></div><div class="laptop-base"></div></div><div class="phone-on-desk"><i></i></div></div><div class="room-chair"></div><div class="chat-visual"><div class="chat-day">چند روز بعد <span><i>۱</i><i>۲</i><i>۳</i></span></div><div class="chat-phone"><i class="chat-bubble bubble-left"></i><i class="chat-bubble bubble-right"></i><i class="chat-bubble bubble-left short"></i><i class="chat-heart">♥</i><i class="chat-bubble bubble-right short"></i></div><div class="chat-glow"></div></div><div class="date-card"><span class="ticket-icon">✦</span><strong>قرارِ تئاتر</strong><small>یه شبِ دونفره</small><span class="ticket-dash"></span><span class="ticket-seat">۲ بلیت</span></div></div>
+          <div class="after-dinner-set" id="after-dinner-set" aria-hidden="true"><div class="walkway-lights"><i></i><i></i><i></i><i></i><i></i></div><div class="night-bench"><span></span><i></i><b></b></div><div class="night-tree tree-left"></div><div class="night-tree tree-right"></div><div class="night-path"></div><span class="after-star star-left">✦</span><span class="after-star star-right">✧</span></div>
+          <div class="theater-exterior-set" id="theater-exterior-set" aria-hidden="true"><div class="theater-front"><div class="theater-roofline"></div><div class="theater-poster poster-left"><i></i><span></span></div><div class="theater-poster poster-right"><i></i><span></span></div><div class="theater-entry"><div class="theater-sign"><span>امشب</span><strong>تئاتر</strong></div><div class="theater-glass-door"><i></i></div><div class="theater-door-glow"></div></div><div class="theater-step"></div></div><div class="theater-street-glow"></div></div>
+        <div class="theater-set" id="theater-set" aria-hidden="true"><div class="curtain-wipe"><i></i><i></i></div></div>
+        <div class="restaurant-set" id="restaurant-set" aria-hidden="true"><div class="restaurant-lights"></div><img class="dinner-table-art" src="assets/illustrations/dinner-table.webp" alt="میز شام با پیتزا، دو بشقاب، نوشیدنی و شمع"><span class="candle-flame" aria-hidden="true"></span></div>
+        </div>
+        <div class="scene-heading" id="scene-heading" aria-live="polite"></div>
+        <div class="lyric-box" id="lyric-box" aria-live="polite" hidden><span class="lyric-mark" aria-hidden="true">♪</span><p id="lyric-line"></p></div>
+        <div class="ending-card" id="ending-card" hidden><span class="ending-kicker">پایان قصه</span><h2>کیمیا، دوست داری این قصه رو با هم ادامه بدیم؟ <span aria-hidden="true">♥</span></h2><div class="answer-options"><button type="button" data-answer="yes">آره، دوست دارم 💗</button><button type="button" data-answer="think">دوست دارم بیشتر فکر کنم 🌷</button><button type="button" data-answer="no">فکر می‌کنم بهتره نه</button></div><small class="answer-save-note">جواب روی همین دستگاه ذخیره می‌شه و فایلش هم دانلود می‌شه.</small><p class="answer-result" id="answer-result" aria-live="polite"></p></div>
+        <div class="welcome-layer" id="welcome-layer"><div class="welcome-card">
+          <span class="welcome-kicker"><span aria-hidden="true">✧</span> یه شروع کوتاه</span><h2>یه قصه‌ی تازه<br>از همین‌جا شروع می‌شه</h2><p>برای دیدن ادامه، فقط شروع رو بزن.</p>
+          <button class="start-button" id="start-button" type="button"><span aria-hidden="true">▶</span> شروع ماجرا با سجاد 🚀</button>
+          <button class="listen-button" id="listen-button" type="button"><span aria-hidden="true">♪</span> فقط گوش دادن به آهنگ 🎵</button><small id="audio-note">آهنگ بعد از زدن دکمه شروع می‌شه.</small>
+        </div></div>
+      </section>
+      <div class="control-row"><p class="movement-status" id="movement-status" role="status" aria-live="polite">سجاد کنار ورودی ایستاده است.</p><button class="restart-button" id="restart-button" type="button"><span aria-hidden="true">↺</span> از اول</button></div>
+      <div class="audio-controls" id="audio-controls" hidden><button class="play-pause-button" id="play-pause-button" type="button" aria-label="مکث آهنگ">مکث</button><label class="timeline-label" for="timeline">زمان آهنگ</label><input id="timeline" type="range" min="0" max="160.056" value="0" step="0.1" aria-label="زمان آهنگ"><span class="time-readout" id="time-readout">۰:۰۰ / ۲:۴۰</span><label class="volume-label" for="volume">صدا</label><input id="volume" type="range" min="0" max="1" value="0.8" step="0.05" aria-label="بلندی صدا"><button class="skip-button" id="skip-button" type="button">بخش بعدی ←</button></div>
+      <p class="stage-note"><span aria-hidden="true">✦</span> با شروع آهنگ قصه جلو می‌ره و متن شعر هم کنار صحنه دیده می‌شه.</p>
+    </section>
+  </main>
+</body>
+</html>
