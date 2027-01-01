@@ -16,8 +16,6 @@ const timeline = document.getElementById("timeline");
 const timeReadout = document.getElementById("time-readout");
 const volume = document.getElementById("volume");
 const skipButton = document.getElementById("skip-button");
-const lyricBox = document.getElementById("lyric-box");
-const lyricLine = document.getElementById("lyric-line");
 const endingCard = document.getElementById("ending-card");
 const answerResult = document.getElementById("answer-result");
 const audio = new Audio();
@@ -29,8 +27,6 @@ const state = {
   time: 0,
   previewValue: 0,
   previewStarted: 0,
-  lastLyric: "",
-  lyrics: [],
   raf: 0
 };
 
@@ -47,25 +43,6 @@ function formatTime(seconds) {
 function displayDuration() {
   return formatTime(config.duration);
 }
-
-function parseLrc(source) {
-  const lines = [];
-  source.split(/\r?\n/).forEach(function (line) {
-    const matches = Array.from(line.matchAll(/\[(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?\]/g));
-    const text = line.replace(/\[[^\]]*\]/g, "").trim();
-    if (!text || !matches.length) return;
-    matches.forEach(function (match) {
-      const fraction = match[3] ? Number("0." + match[3]) : 0;
-      lines.push({ time: Number(match[1]) * 60 + Number(match[2]) + fraction, text: text });
-    });
-  });
-  return lines.sort(function (a, b) { return a.time - b.time; });
-}
-
-fetch(config.lyrics, { cache: "no-store" })
-  .then(function (response) { return response.ok ? response.text() : ""; })
-  .then(function (source) { state.lyrics = parseLrc(source); })
-  .catch(function () { state.lyrics = []; });
 
 function cueAt(time) {
   let cue = config.cues[0];
@@ -93,21 +70,6 @@ function currentTime() {
   return state.time;
 }
 
-function updateLyrics(songSeconds) {
-  let line = null;
-  for (let i = 0; i < state.lyrics.length; i += 1) {
-    if (songSeconds < state.lyrics[i].time) break;
-    line = state.lyrics[i];
-  }
-  const text = line ? line.text : "";
-  if (text !== state.lastLyric) {
-    state.lastLyric = text;
-    lyricLine.textContent = text;
-  }
-  lyricBox.hidden = !text || state.mode !== "story";
-  if (state.mode === "listen") lyricBox.hidden = !text;
-}
-
 function paint() {
   if (!state.running || state.paused) {
     state.raf = 0;
@@ -116,8 +78,6 @@ function paint() {
   const time = Math.min(config.duration, Math.max(0, currentTime()));
   state.time = time;
   if (state.mode === "story") showCue(cueAt(time));
-  const songSeconds = state.source === "audio" ? audio.currentTime : time;
-  updateLyrics(songSeconds);
   timeline.value = String(time);
   timeReadout.textContent = formatTime(time) + " / " + displayDuration();
   endingCard.hidden = state.mode !== "story" || time < config.choiceTime;
@@ -160,7 +120,6 @@ async function startExperience(mode) {
   state.paused = false;
   state.time = 0;
   state.previewValue = 0;
-  state.lastLyric = "";
   state.source = "audio";
   sceneController.setMode(mode);
   welcomeLayer.hidden = true;
@@ -168,7 +127,6 @@ async function startExperience(mode) {
   endingCard.hidden = true;
   answerResult.textContent = "";
   document.querySelectorAll("[data-answer]").forEach(function (option) { option.disabled = false; });
-  lyricBox.hidden = true;
   timeline.value = "0";
   timeReadout.textContent = "۰:۰۰ / " + displayDuration();
   audio.volume = Number(volume.value);
@@ -177,7 +135,7 @@ async function startExperience(mode) {
   if (mode === "listen") {
     screen.dataset.scene = "event";
     sceneHeading.textContent = "فقط گوش دادن";
-    movementStatus.textContent = "آهنگ و شعر هم‌زمان نمایش داده می‌شوند.";
+    movementStatus.textContent = "آهنگ پخش می‌شود.";
   } else {
     showCue(config.cues[0]);
   }
@@ -250,7 +208,6 @@ function resetExperience() {
   state.source = "none";
   state.time = 0;
   state.previewValue = 0;
-  state.lastLyric = "";
   cancelAnimationFrame(state.raf);
   state.raf = 0;
   audio.pause();
@@ -259,7 +216,6 @@ function resetExperience() {
   welcomeLayer.hidden = false;
   audioControls.hidden = true;
   endingCard.hidden = true;
-  lyricBox.hidden = true;
   answerResult.textContent = "";
   document.querySelectorAll("[data-answer]").forEach(function (option) { option.disabled = false; });
   sceneController.reset();

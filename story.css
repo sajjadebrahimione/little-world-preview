@@ -113,8 +113,6 @@
 #screen[data-scene="proposal"] .after-dinner-set,#screen[data-scene="ending"] .after-dinner-set{filter:saturate(.9) brightness(.9)}
 .scene-heading{position:absolute;z-index:8;top:18px;left:18px;padding:8px 12px;border:1px solid #fff2;border-radius:18px;color:#fff4fb;background:#211a2d9c;box-shadow:0 5px 18px #120d1b3d;font-size:10px;backdrop-filter:blur(8px)}
 .scene-heading:empty{display:none}
-.lyric-box{position:absolute;z-index:8;right:50%;bottom:16px;display:flex;align-items:center;gap:9px;width:min(560px,calc(100% - 32px));min-height:43px;padding:8px 14px;border:1px solid #f7d8ff2b;border-radius:14px;color:#fff7ff;background:#211a31d9;box-shadow:0 8px 26px #0e0a1770;transform:translateX(50%);backdrop-filter:blur(10px)}
-.lyric-box[hidden]{display:none}.lyric-mark{color:#f4c3e9;font-size:16px}.lyric-box p{margin:0;font-size:12px;line-height:1.8;text-align:center}
 .ending-card{position:absolute;z-index:9;right:50%;bottom:50%;width:min(440px,calc(100% - 28px));padding:20px;border:1px solid #fbe0ff38;border-radius:19px;color:#fff6ff;background:#241d32ed;box-shadow:0 18px 55px #0e0a19a1;text-align:center;transform:translate(50%,50%);backdrop-filter:blur(13px)}
 .ending-card[hidden]{display:none}.ending-kicker{color:#e6c0f6;font-size:9px}.ending-card h2{margin:8px 0 14px;font-size:16px;line-height:1.8;font-weight:650}.ending-card h2 span{color:#ffabc8}.answer-options{display:grid;gap:7px}.answer-options button,.listen-button{min-height:39px;padding:7px 12px;border:1px solid #f2dfff2b;border-radius:11px;color:#f8eefa;background:#ffffff0b;cursor:pointer;font:inherit;font-size:10px;transition:transform .18s ease,background .18s ease,border-color .18s ease}
 .answer-options button:hover:not(:disabled),.listen-button:hover:not(:disabled){transform:translateY(-1px);border-color:#e9c0ff66;background:#d9b8ff19}.answer-options button:active:not(:disabled),.listen-button:active:not(:disabled){transform:scale(.98)}.answer-options button:disabled{opacity:.62;cursor:default}
@@ -138,7 +136,7 @@
 @keyframes curtain-settle{from{scale:.88 1}to{scale:1 1}}
 @keyframes stage-twinkle{from{opacity:.45;scale:.8}to{opacity:1;scale:1.08}}
 @media(max-width:700px){
-  .scene-heading{top:12px;left:12px;font-size:9px}.lyric-box{bottom:12px;min-height:40px}.lyric-box p{font-size:10px}
+  .scene-heading{top:12px;left:12px;font-size:9px}
   .car-scene{left:20%;width:clamp(220px,75vw,360px)}.sajjad{width:clamp(100px,21vw,132px)}.kimia{width:clamp(100px,22vw,132px)}
   .audio-controls{flex-wrap:wrap;gap:7px;padding:8px}.audio-controls #timeline{order:5;flex-basis:100%}.audio-controls #volume{width:48px}.audio-controls .volume-label{margin-right:auto}.ending-card{padding:16px}.ending-card h2{font-size:14px}.answer-options button{min-height:42px}
   .restaurant-window{right:7%;left:7%;height:46%}.dinner-table-art{width:96%;bottom:3%}

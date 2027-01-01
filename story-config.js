@@ -1,11 +1,10 @@
 "use strict";
 
-// Times match the supplied 2:40 MP3. Scene anchors follow the supplied LRC, including theater at 01:20, dinner at 01:30, and the final choice at 02:28.
+// Times match the supplied 2:40 MP3, including theater at 01:20, dinner at 01:30, and the final choice at 02:28.
 window.STORY_CONFIG = Object.freeze({
   duration: 160.056,
   choiceTime: 148,
   audio: "assets/audio/kimia-story.mp3",
-  lyrics: "assets/audio/kimia-story.lrc",
   backgrounds: {
     event: "assets/backgrounds/event-entrance.jpg",
     walk: "assets/backgrounds/event-entrance.jpg",
